@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Add Product - Pawluxe</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="site-header"><div class="container"><div class="brand">Pawluxe</div><nav class="nav"><a href="index.html">Home</a><a href="add-product.html">Add Product</a><a href="checkout.html">Checkout</a></nav></div></header>
+<main class="container">
+  <h2 style="color:var(--gold)">Add Product</h2>
+  <p>This form saves products locally in your browser (for quick testing). It does not send to a server.</p>
+  <form id="prodForm">
+    <label>Title<br/><input type="text" id="title" required style="width:100%;padding:8px;margin:6px 0;border-radius:6px;border:1px solid #333;background:#0b0b0b;color:#fff"></label>
+    <label>Price (INR)<br/><input type="number" id="price" required style="width:100%;padding:8px;margin:6px 0;border-radius:6px;border:1px solid #333;background:#0b0b0b;color:#fff"></label>
+    <label>Image URL (optional)<br/><input type="text" id="image" style="width:100%;padding:8px;margin:6px 0;border-radius:6px;border:1px solid #333;background:#0b0b0b;color:#fff"></label>
+    <label>Description<br/><textarea id="desc" style="width:100%;padding:8px;margin:6px 0;border-radius:6px;border:1px solid #333;background:#0b0b0b;color:#fff"></textarea></label>
+    <div style="margin-top:10px"><button type="submit" style="background:var(--gold);border:none;padding:10px 14px;border-radius:6px;cursor:pointer">Save Product</button></div>
+  </form>
+  <p style="margin-top:20px;color:#999">Saved products are stored in your browser. They are visible only on this device until you upload to a real backend.</p>
+</main>
+<footer class="site-footer"><div class="container">© Pawluxe</div></footer>
+<script>
+document.getElementById('prodForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const items = JSON.parse(localStorage.getItem('pawluxe_products') || '[]');
+  const id = 'p' + Date.now();
+  const title = document.getElementById('title').value.trim();
+  const price = Number(document.getElementById('price').value);
+  const image = document.getElementById('image').value.trim();
+  const desc = document.getElementById('desc').value.trim();
+  items.push({id,title,price_inr:price,image,description:desc});
+  localStorage.setItem('pawluxe_products', JSON.stringify(items));
+  alert('Product saved locally');
+  window.location = 'index.html';
+});
+</script>
+</body>
+</html>

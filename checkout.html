@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Checkout - Pawluxe</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="site-header"><div class="container"><div class="brand">Pawluxe</div><nav class="nav"><a href="index.html">Home</a><a href="add-product.html">Add Product</a><a href="checkout.html">Checkout</a></nav></div></header>
+<main class="container">
+  <h2 style="color:var(--gold)">Checkout</h2>
+  <div id="cartArea"></div>
+  <div style="margin-top:20px">
+    <button id="upiBtn" style="background:var(--gold);border:none;padding:10px 14px;border-radius:6px;cursor:pointer">Pay with UPI</button>
+    <button id="codBtn" style="margin-left:10px;background:#333;border:none;padding:10px 14px;border-radius:6px;cursor:pointer;color:#fff">Cash on Delivery</button>
+  </div>
+  <div style="margin-top:14px;color:#aaa">UPI ID: <strong>ajmalajmal6051@okicici</strong></div>
+</main>
+<footer class="site-footer"><div class="container">© Pawluxe</div></footer>
+<script>
+function renderCart(){
+  const cart = JSON.parse(localStorage.getItem('pawluxe_cart') || '[]');
+  const area = document.getElementById('cartArea');
+  if(cart.length===0){ area.innerHTML = '<div class="empty">Your cart is empty.</div>'; return; }
+  let html = '<div style="background:#111;padding:12px;border-radius:8px">';
+  let total = 0;
+  cart.forEach(i=>{ html += '<div style="display:flex;justify-content:space-between;padding:8px 0"><div>'+i.title+' x'+i.qty+'</div><div>₹'+(i.price_inr*i.qty)+'</div></div>'; total += i.price_inr*i.qty; });
+  html += '<hr style="border-color:#222;margin:8px 0"><div style="text-align:right;font-weight:700;color:var(--gold)">Total: ₹'+total+'</div></div>';
+  area.innerHTML = html;
+}
+
+function upiLink(total){
+  const pa = encodeURIComponent('ajmalajmal6051@okicici');
+  const pn = encodeURIComponent('Pawluxe');
+  const tn = encodeURIComponent('Pawluxe order');
+  const am = encodeURIComponent(String(total));
+  return 'upi://pay?pa='+pa+'&pn='+pn+'&tn='+tn+'&am='+am+'&cu=INR';
+}
+
+document.getElementById('upiBtn').addEventListener('click', function(){
+  const cart = JSON.parse(localStorage.getItem('pawluxe_cart') || '[]');
+  if(cart.length===0){ alert('Cart empty'); return; }
+  let total = 0; cart.forEach(i=> total += i.price_inr * i.qty);
+  // open UPI deep link (works on mobile)
+  window.location = upiLink(total);
+});
+
+document.getElementById('codBtn').addEventListener('click', function(){ alert('Order placed as Cash on Delivery (demo). Please check orders manually.'); localStorage.removeItem('pawluxe_cart'); window.location='index.html'; });
+
+renderCart();
+</script>
+</body>
+</html>

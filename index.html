@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pawluxe — Your Pet Store</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="brand">Pawluxe</div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="add-product.html">Add Product</a>
+        <a href="checkout.html">Checkout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Welcome to Pawluxe</h1>
+      <p class="lead">Premium pet accessories — add your products to start selling.</p>
+    </section>
+
+    <section class="products">
+      <h2>Featured Products</h2>
+      <div class="product-grid" id="productGrid">
+        <!-- Blank by design: add products with the Add Product page -->
+        <div class="empty">No products yet. Use "Add Product" to create items.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© Pawluxe</div>
+  </footer>
+
+  <script>
+    // Simple client storage for products (local only)
+    const productGrid = document.getElementById('productGrid');
+    function renderProducts() {
+      const items = JSON.parse(localStorage.getItem('pawluxe_products') || '[]');
+      if (items.length === 0) {
+        productGrid.innerHTML = '<div class="empty">No products yet. Use \'Add Product\' to create items.</div>';
+        return;
+      }
+      productGrid.innerHTML = items.map(p => `
+        <div class="card">
+          <img src="${p.image||'placeholder.png'}" alt="${p.title}">
+          <div class="card-body">
+            <h3>${p.title}</h3>
+            <p class="price">₹${p.price_inr}</p>
+            <p>${p.description||''}</p>
+            <button onclick="addToCart('${p.id}')">Add to Cart</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addToCart(id) {
+      const items = JSON.parse(localStorage.getItem('pawluxe_products') || '[]');
+      const p = items.find(x=>x.id===id);
+      if(!p){ alert('Product not found'); return; }
+      const cart = JSON.parse(localStorage.getItem('pawluxe_cart') || '[]');
+      const found = cart.find(x=>x.id===id);
+      if(found) found.qty += 1; else cart.push({id:p.id,title:p.title,price_inr:p.price_inr,qty:1});
+      localStorage.setItem('pawluxe_cart', JSON.stringify(cart));
+      alert('Added to cart');
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>
